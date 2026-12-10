@@ -3,11 +3,11 @@
   "name": "ce7c5dd5d20f52d68564",
   "position": {
     "x": 28,
-    "y": 14,
-    "z": 168,
+    "y": 24,
+    "z": 268,
     "width": 1224,
-    "height": 86,
-    "tabOrder": 168
+    "height": 100,
+    "tabOrder": 268
   },
   "visual": {
     "visualType": "textbox",
@@ -21,9 +21,9 @@
                   {
                     "value": "Pronóstico de ventas netas",
                     "textStyle": {
-                      "fontSize": "26pt",
+                      "fontSize": "30pt",
                       "fontWeight": "bold",
-                      "color": "#123047"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -34,12 +34,45 @@
                     "value": "Horizonte de siete días · Ejercicio histórico · El error se mide en una ventana de prueba de 28 días.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#3C5668"
+                      "color": "#D4E0EF"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]

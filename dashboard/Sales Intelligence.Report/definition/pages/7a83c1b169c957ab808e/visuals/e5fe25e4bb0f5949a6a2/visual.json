@@ -3,11 +3,11 @@
   "name": "e5fe25e4bb0f5949a6a2",
   "position": {
     "x": 28,
-    "y": 14,
-    "z": 168,
+    "y": 24,
+    "z": 268,
     "width": 1224,
-    "height": 86,
-    "tabOrder": 168
+    "height": 100,
+    "tabOrder": 268
   },
   "visual": {
     "visualType": "textbox",
@@ -21,9 +21,9 @@
                   {
                     "value": "Segmentación de clientes",
                     "textStyle": {
-                      "fontSize": "26pt",
+                      "fontSize": "30pt",
                       "fontWeight": "bold",
-                      "color": "#123047"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -34,12 +34,45 @@
                     "value": "RFM · Clientes identificados con al menos una compra válida · Corte al día siguiente del último registro.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#3C5668"
+                      "color": "#D4E0EF"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]

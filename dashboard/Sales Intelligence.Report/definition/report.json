@@ -11,6 +11,19 @@
       }
     }
   },
+  "resourcePackages": [
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "retail-pulse2026121001.png",
+          "path": "retail-pulse2026121001.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
   "settings": {
     "defaultFilterActionIsDataFilter": true
   }

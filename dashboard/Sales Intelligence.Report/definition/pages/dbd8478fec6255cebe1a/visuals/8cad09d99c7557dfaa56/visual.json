@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "8cad09d99c7557dfaa56",
   "position": {
-    "x": 780,
-    "y": 112,
-    "z": 1900,
-    "width": 459,
-    "height": 245,
-    "tabOrder": 1900
+    "x": 792,
+    "y": 144,
+    "z": 2232,
+    "width": 460,
+    "height": 253,
+    "tabOrder": 2232
   },
   "visual": {
     "visualType": "tableEx",
@@ -80,6 +80,37 @@
       }
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -94,6 +125,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Error en la prueba temporal'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

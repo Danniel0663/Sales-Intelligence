@@ -105,6 +105,58 @@ def expression(value: str) -> dict:
     return {"expr": {"Literal": {"Value": value}}}
 
 
+INK = "#102340"
+PAPER = "#E8EDF4"
+ACCENT = "#2A528B"
+HIGHLIGHT = "#BDE8D8"
+BRAND_MARK = "retail-pulse2026121001.png"
+HEADER_TEXT = "#D4E0EF"
+
+
+def color(value):
+    return {"solid": {"color": expression(f"'{value}'")}}
+
+
+def properties(**values):
+    return [{"properties": values}]
+
+
+def format_visual(visual, label, kind, heading):
+    if heading:
+        title, description = heading
+        visual["objects"] = {"general": properties(paragraphs=[
+            {"textRuns": [{"value": title, "textStyle": {
+                "fontSize": "30pt", "fontWeight": "bold", "color": "#FFFFFF",
+            }}]},
+            {"textRuns": [{"value": description, "textStyle": {
+                "fontSize": "11pt", "color": HEADER_TEXT,
+            }}]},
+        ])}
+        visual["visualContainerObjects"] = {
+            "background": properties(show=expression("true"), color=color(INK), transparency=expression("0D")),
+        }
+        return
+
+    label = label.replace("'", "''")
+    visual["visualContainerObjects"] = {
+        "background": properties(show=expression("true"), color=color("#FFFFFF"), transparency=expression("0D")),
+        "title": properties(show=expression("true"), text=expression(f"'{label}'"),
+                            fontColor=color(INK), fontSize=expression("12D")),
+    }
+    if kind == "card":
+        primary = label in {"Ventas netas", "Valor contratado (COP)"}
+        if primary:
+            visual["visualContainerObjects"]["background"][0]["properties"]["color"] = color(HIGHLIGHT)
+        visual["objects"] = {
+            "labels": properties(color=color(INK), fontSize=expression("28D")),
+            "categoryLabels": properties(show=expression("false")),
+        }
+    elif kind in {"barChart", "columnChart"}:
+        visual["objects"] = {"dataPoint": properties(defaultColor=color(ACCENT))}
+    elif kind == "lineChart":
+        visual["objects"] = {"dataPoint": properties(defaultColor=color(ACCENT))}
+
+
 def add_visual(page_path, label, kind, bounds, roles=None, *, sort=None, heading=None):
     short_id = uuid5(NAMESPACE_URL, f"{page_path.name}/{label}").hex[:20]
     x, y, width, height = bounds
@@ -125,17 +177,12 @@ def add_visual(page_path, label, kind, bounds, roles=None, *, sort=None, heading
     if sort:
         field, direction = sort
         visual["query"]["sortDefinition"] = {"sort": [{"field": source_ref(*field), "direction": direction}]}
-    if heading:
-        title, description = heading
-        visual["objects"] = {"general": [{"properties": {"paragraphs": [
-            {"textRuns": [{"value": title, "textStyle": {"fontSize": "26pt", "fontWeight": "bold", "color": "#123047"}}]},
-            {"textRuns": [{"value": description, "textStyle": {"fontSize": "11pt", "color": "#3C5668"}}]},
-        ]}}]}
-    elif kind != "card":
-        escaped_label = label.replace("'", "''")
-        visual["visualContainerObjects"] = {"title": [{"properties": {
-            "show": expression("true"), "text": expression(f"'{escaped_label}'"),
-        }}]}
+    if kind == "image":
+        visual["objects"] = {"general": properties(imageUrl={"expr": {"ResourcePackageItem": {
+            "PackageName": "RegisteredResources", "PackageType": 1, "ItemName": BRAND_MARK,
+        }}})}
+    else:
+        format_visual(visual, label, kind, heading)
     save_json(page_path / "visuals" / short_id / "visual.json",
               envelope("item/report/definition/visualContainer/2.0.0", document))
 
@@ -157,7 +204,12 @@ def build_report():
             "name": "CY25SU12", "type": "SharedResources",
             "reportVersionAtImport": {"visual": "2.5.0", "report": "3.1.0", "page": "2.3.0"},
         }},
+        "resourcePackages": [{
+            "name": "RegisteredResources", "type": "RegisteredResources",
+            "items": [{"name": BRAND_MARK, "path": BRAND_MARK, "type": "Image"}],
+        }],
         "settings": {"defaultFilterActionIsDataFilter": True},
+
     }))
 
     labels = ["Ventas", "Clientes RFM", "Pronóstico"]
@@ -168,50 +220,54 @@ def build_report():
     }))
     for name, label in zip(ids, labels, strict=True):
         save_json(root / name / "page.json", envelope("item/report/definition/page/2.0.0", {
-            "name": name, "displayName": label, "displayOption": "FitToPage", "height": 720, "width": 1280,
+            "name": name, "displayName": label, "displayOption": "FitToPage", "height": 760, "width": 1280,
+            "objects": {"background": properties(color=color(PAPER), transparency=expression("0D"))},
         }))
 
     sales, customers, forecast = [root / page_id for page_id in ids]
-    add_visual(sales, "Encabezado", "textbox", (28, 14, 1224, 86), heading=(
-        "Sales Intelligence | Ventas",
-        "Online Retail · 2010–2011 · GBP · Selecciona un país para explorar sus indicadores.",
+    add_visual(sales, "Encabezado", "textbox", (28, 24, 1224, 100), heading=(
+        "Pulso de ventas",
+        "Sales Intelligence  /  Online Retail 2010–2011  /  Libras esterlinas. Selecciona un país para explorar su serie.",
     ))
-    for position, measure in enumerate(MEASURES["Ventas"]):
-        add_visual(sales, measure, "card", (28 + position * 306, 104, 286, 116),
+    for position, measure in enumerate(("Ventas netas", "Ventas brutas", "Devoluciones", "Líneas vendidas")):
+        add_visual(sales, measure, "card", (28 + position * 310, 144, 294, 115),
                    {"Values": [("Ventas", measure, "Measure")]})
     net = ("Ventas", "Ventas netas", "Measure")
     month = ("Ventas", "Mes", "Column")
-    add_visual(sales, "Ventas netas por mes", "lineChart", (28, 239, 755, 440),
+    add_visual(sales, "Ventas netas por mes", "lineChart", (28, 279, 744, 453),
                {"Category": [month], "Y": [net]}, sort=(month, "Ascending"))
-    add_visual(sales, "Ventas netas por país", "barChart", (802, 239, 431, 440),
+    add_visual(sales, "Ventas netas por país", "barChart", (792, 279, 460, 453),
                {"Category": [("Ventas", "País", "Column")], "Y": [net]}, sort=(net, "Descending"))
 
-    add_visual(customers, "Encabezado", "textbox", (28, 14, 1224, 86), heading=(
+    add_visual(customers, "Encabezado", "textbox", (28, 24, 1224, 100), heading=(
         "Segmentación de clientes",
         "RFM · Clientes identificados con al menos una compra válida · Corte al día siguiente del último registro.",
     ))
     segment = ("Clientes", "Segmento", "Column")
     identified = ("Clientes", "Clientes segmentados", "Measure")
-    add_visual(customers, "Clientes segmentados", "card", (28, 104, 280, 112), {"Values": [identified]})
-    add_visual(customers, "Ventas de clientes", "card", (328, 104, 280, 112),
+    add_visual(customers, "Clientes segmentados", "card", (28, 144, 294, 105), {"Values": [identified]})
+    add_visual(customers, "Ventas de clientes", "card", (338, 144, 294, 105),
                {"Values": [("Clientes", "Ventas de clientes", "Measure")]})
-    add_visual(customers, "Clientes por segmento", "barChart", (28, 233, 570, 410),
+    add_visual(customers, "Clientes por segmento", "barChart", (28, 269, 550, 463),
                {"Category": [segment], "Y": [identified]}, sort=(identified, "Descending"))
-    add_visual(customers, "Características de cada segmento", "tableEx", (615, 233, 610, 410),
+    add_visual(customers, "Características de cada segmento", "tableEx", (598, 269, 654, 463),
                {"Values": [("Clientes", column, "Column") for column in SEGMENT_COLUMNS]})
 
-    add_visual(forecast, "Encabezado", "textbox", (28, 14, 1224, 86), heading=(
+    add_visual(forecast, "Encabezado", "textbox", (28, 24, 1224, 100), heading=(
         "Pronóstico de ventas netas",
         "Horizonte de siete días · Ejercicio histórico · El error se mide en una ventana de prueba de 28 días.",
     ))
     forecast_day = ("Pronóstico", "Día", "Column")
-    add_visual(forecast, "Predicción diaria en GBP", "lineChart", (28, 112, 730, 530),
+    add_visual(forecast, "Predicción diaria en GBP", "lineChart", (28, 144, 744, 588),
                {"Category": [forecast_day], "Y": [("Pronóstico", "Venta prevista", "Measure")]},
                sort=(forecast_day, "Ascending"))
-    add_visual(forecast, "Error en la prueba temporal", "tableEx", (780, 112, 459, 245),
+    add_visual(forecast, "Error en la prueba temporal", "tableEx", (792, 144, 460, 253),
                {"Values": [("Evaluación", column, "Column") for column in TEST_COLUMNS]})
-    add_visual(forecast, "Valores pronosticados", "tableEx", (780, 372, 459, 270),
+    add_visual(forecast, "Valores pronosticados", "tableEx", (792, 417, 460, 315),
                {"Values": [("Pronóstico", column, "Column") for column in FORECAST_COLUMNS]})
+
+    for page_id in ids:
+        add_visual(root / page_id, "Marca del informe", "image", (1168, 42, 62, 62))
 
 
 def load_tables(connection):

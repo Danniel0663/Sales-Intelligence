@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "48a1d13578ea5a6d8539",
   "position": {
-    "x": 780,
-    "y": 372,
-    "z": 4500,
-    "width": 459,
-    "height": 270,
-    "tabOrder": 4500
+    "x": 792,
+    "y": 417,
+    "z": 4962,
+    "width": 460,
+    "height": 315,
+    "tabOrder": 4962
   },
   "visual": {
     "visualType": "tableEx",
@@ -50,6 +50,37 @@
       }
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -64,6 +95,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Valores pronosticados'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

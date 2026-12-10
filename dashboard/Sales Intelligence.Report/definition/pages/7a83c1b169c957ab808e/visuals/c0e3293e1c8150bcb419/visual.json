@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "c0e3293e1c8150bcb419",
   "position": {
-    "x": 615,
-    "y": 233,
-    "z": 2945,
-    "width": 610,
-    "height": 410,
-    "tabOrder": 2945
+    "x": 598,
+    "y": 269,
+    "z": 3288,
+    "width": 654,
+    "height": 463,
+    "tabOrder": 3288
   },
   "visual": {
     "visualType": "tableEx",
@@ -95,6 +95,37 @@
       }
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -109,6 +140,24 @@
               "expr": {
                 "Literal": {
                   "Value": "'Características de cada segmento'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
                 }
               }
             }

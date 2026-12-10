@@ -3,6 +3,32 @@
   "name": "dd4ee9d166f0573db08c",
   "displayName": "Ventas",
   "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280
+  "height": 760,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E8EDF4'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
 }

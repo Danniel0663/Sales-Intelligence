@@ -3,11 +3,11 @@
   "name": "50ba3fb407d756cebd9d",
   "position": {
     "x": 28,
-    "y": 233,
-    "z": 2358,
-    "width": 570,
-    "height": 410,
-    "tabOrder": 2358
+    "y": 269,
+    "z": 2718,
+    "width": 550,
+    "height": 463,
+    "tabOrder": 2718
   },
   "visual": {
     "visualType": "barChart",
@@ -71,6 +71,37 @@
       }
     },
     "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
       "title": [
         {
           "properties": {
@@ -85,6 +116,43 @@
               "expr": {
                 "Literal": {
                   "Value": "'Clientes por segmento'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {
+      "dataPoint": [
+        {
+          "properties": {
+            "defaultColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#2A528B'"
+                    }
+                  }
                 }
               }
             }

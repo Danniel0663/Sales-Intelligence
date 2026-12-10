@@ -3,11 +3,11 @@
   "name": "1588a2002d715a68a755",
   "position": {
     "x": 28,
-    "y": 14,
-    "z": 168,
+    "y": 24,
+    "z": 268,
     "width": 1224,
-    "height": 86,
-    "tabOrder": 168
+    "height": 100,
+    "tabOrder": 268
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Sales Intelligence | Ventas",
+                    "value": "Pulso de ventas",
                     "textStyle": {
-                      "fontSize": "26pt",
+                      "fontSize": "30pt",
                       "fontWeight": "bold",
-                      "color": "#123047"
+                      "color": "#FFFFFF"
                     }
                   }
                 ]
@@ -31,15 +31,48 @@
               {
                 "textRuns": [
                   {
-                    "value": "Online Retail · 2010–2011 · GBP · Selecciona un país para explorar sus indicadores.",
+                    "value": "Sales Intelligence  /  Online Retail 2010–2011  /  Libras esterlinas. Selecciona un país para explorar su serie.",
                     "textStyle": {
                       "fontSize": "11pt",
-                      "color": "#3C5668"
+                      "color": "#D4E0EF"
                     }
                   }
                 ]
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#102340'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
           }
         }
       ]
