@@ -1,0 +1,12 @@
+pandas
+numpy
+matplotlib
+seaborn
+openpyxl
+sqlalchemy
+psycopg2-binary
+scikit-learn
+fastapi
+uvicorn
+pytest
+jupyter

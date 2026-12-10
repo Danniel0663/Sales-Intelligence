@@ -1,0 +1,35 @@
+# Python and notebook caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Secrets and machine-specific settings
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+credentials*.json
+secrets*.json
+*.pem
+*.key
+*.pfx
+.vscode/
+
+# Source workbooks, generated data and temporary files
+/data/raw/*
+!/data/raw/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+*.xlsx
+*.zip
+*.tmp
+*.log
+~$*
+.DS_Store
+Thumbs.db
