@@ -68,9 +68,9 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-local-db.ps1
 pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/run-local.ps1
 ```
 
-**Docker Compose.** Crea `.env` desde `.env.example` si todavía no existe y define `POSTGRES_PASSWORD`. El servicio bootstrap descarga UCI, carga PostgreSQL y entrena el modelo antes de iniciar la API. Para alternar con la instalación nativa, libera los puertos locales 55432 y 8000 o configura otros puertos.
+**Docker Compose.** Crea `.env` desde `.env.example` si todavía no existe y define `POSTGRES_PASSWORD`. El servicio bootstrap descarga UCI, carga PostgreSQL y entrena el modelo antes de iniciar la API. Para alternar con la instalación nativa, libera los puertos locales 15432 y 8000 o configura otros puertos.
 
-Create `.env` from `.env.example` if needed and set `POSTGRES_PASSWORD`. Bootstrap downloads UCI, loads PostgreSQL, and trains the model before the API starts. The native and Compose stacks share host ports 55432 and 8000 by default.
+Create `.env` from `.env.example` if needed and set `POSTGRES_PASSWORD`. Bootstrap downloads UCI, loads PostgreSQL, and trains the model before the API starts. The native and Compose stacks share host ports 15432 and 8000 by default.
 
 ```powershell
 docker compose up --build --wait --wait-timeout 540

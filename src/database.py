@@ -21,7 +21,7 @@ def database_url() -> URL:
         username=settings.get("POSTGRES_USER") or "sales_app",
         password=password,
         host=settings.get("POSTGRES_HOST") or "127.0.0.1",
-        port=int(settings.get("POSTGRES_PORT") or "55432"),
+        port=int(settings.get("POSTGRES_PORT") or "15432"),
         database=settings.get("POSTGRES_DB") or "sales_intelligence",
     )
 
