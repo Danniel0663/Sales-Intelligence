@@ -1,96 +1,109 @@
 # Sales Intelligence
 
-**Autor / Author:** Danniel
+**Danniel** · [Danniel0663](https://github.com/Danniel0663)
 
-## Español
+Pipeline de inteligencia comercial con datos reales de comercio electrónico. Carga y audita líneas de factura, calcula ventas y devoluciones, segmenta clientes con RFM y evalúa un pronóstico de ventas netas de siete días. Los resultados se consultan en Power BI y en una API REST de solo lectura.
 
-Sales Intelligence es un proyecto de inteligencia comercial para analizar ventas y comportamiento de clientes de un comercio electrónico. Sus objetivos son construir indicadores trazables, segmentar clientes con RFM y evaluar modelos de pronóstico de ingresos. El Día 1 cubre el aprovisionamiento de datos, el perfil de calidad y la exploración inicial.
+Commercial analytics pipeline built on real e-commerce data. It audits and loads invoice lines, computes sales and returns, segments customers using RFM, and evaluates a seven-day net-revenue forecast. Results are available in Power BI and through a read-only REST API.
 
-### Fuente y alcance
+[Informe Power BI](dashboard/Sales%20Intelligence.pbip) · [Caso de portafolio / Case study](docs/CASE_STUDY.md) · [Exploración / EDA](notebooks/01_initial_eda.ipynb) · [Evaluación del modelo / Model evaluation](reports/forecast_metrics.json)
 
-El archivo original es *Online Retail*, de Daqing Chen (2015). Contiene líneas de factura de un minorista británico entre diciembre de 2010 y diciembre de 2011. Los precios unitarios están en libras esterlinas. El archivo carece de costos de adquisición, por lo que la rentabilidad queda fuera del alcance actual. [UCI, ficha y licencia CC BY 4.0](https://archive.ics.uci.edu/dataset/352/online-retail) · [DOI 10.24432/C5BW33](https://doi.org/10.24432/C5BW33).
+## Resultados verificados / Verified results
 
-### Arquitectura y tecnologías
+| Indicador / Metric | Resultado / Result |
+| --- | ---: |
+| Líneas fuente / Source lines | 541,909 |
+| Duplicados exactos adicionales / Additional exact duplicates | 5,268 |
+| Líneas en PostgreSQL / Warehouse lines | 536,641 |
+| Ventas brutas / Gross sales | £10,642,110.80 |
+| Devoluciones registradas / Recorded returns | £893,979.73 |
+| Ventas netas / Net sales | **£9,748,131.07** |
+| Clientes elegibles para RFM / Customers eligible for RFM | 4,338 |
+| Clientes elegibles con dos o más facturas / Eligible customers with at least two invoices | 65.58% |
+| MAE de prueba, modelo de validación / Holdout MAE, validation winner | £11,054.34 |
+| MAE de prueba, referencia semanal / Holdout MAE, weekly baseline | £10,835.37 |
 
-UCI ZIP → Excel original validado → perfil de calidad en JSON y Markdown → análisis exploratorio en Jupyter. El Día 1 utiliza Python, Pandas, openpyxl, NumPy, Matplotlib, Seaborn, Jupyter y Pytest. La arquitectura prevista incorpora Python/SQL para ETL, PostgreSQL y SQLAlchemy para almacenamiento, Power BI para visualización, Scikit-learn para modelos y FastAPI/Uvicorn en Docker para servir resultados.
+HistGradientBoosting ganó en validación. La referencia semanal obtuvo el menor error en la prueba temporal de 28 días. La API y el informe muestran la evaluación junto con el pronóstico histórico del modelo seleccionado en validación.
 
-## English
+HistGradientBoosting won during validation. The weekly baseline had lower error on the 28-day holdout. The API and report show the benchmark alongside the historical forecast from the validation winner.
 
-Sales Intelligence is a business intelligence project for analyzing e-commerce sales and customer behavior. It aims to produce traceable metrics, segment customers using RFM, and evaluate revenue forecasts. Day 1 covers data acquisition, quality profiling, and exploratory analysis.
+## Arquitectura / Architecture
 
-### Data and scope
+```mermaid
+flowchart LR
+    UCI[UCI Online Retail] --> Excel[Original XLSX]
+    Excel --> EDA[Profile and EDA]
+    Excel --> ETL[Python ETL]
+    ETL --> PG[(PostgreSQL warehouse)]
+    PG --> SQL[Sales and RFM SQL views]
+    SQL --> REST[FastAPI]
+    SQL --> ML[Temporal backtest]
+    ML --> PG
+    SQL --> PBI[Power BI snapshot]
+    ML --> PBI
+```
 
-The original *Online Retail* workbook by Daqing Chen (2015) contains invoice lines from a UK retailer between December 2010 and December 2011. Unit prices are in GBP. Acquisition costs are unavailable, so profitability is outside the current scope. [UCI dataset and CC BY 4.0 license](https://archive.ics.uci.edu/dataset/352/online-retail) · [DOI 10.24432/C5BW33](https://doi.org/10.24432/C5BW33).
+| Ruta / Path | Contenido / Contents |
+| --- | --- |
+| `src/`, `sql/` | Descarga, ETL, almacén y vistas / Download, ETL, warehouse and views |
+| `models/`, `reports/` | Entrenamiento y métricas verificadas / Training and measured results |
+| `api/` | API de agregados y pronóstico / Aggregate and forecast API |
+| `dashboard/` | Informe Power BI, DAX, Power Query y generador / Report, DAX, Power Query and generator |
+| `notebooks/`, `docs/` | Análisis exploratorio y metodología / Initial analysis and methodology |
+| `tests/`, `.github/workflows/` | Pruebas, integración con PostgreSQL y CI / Tests, PostgreSQL integration and CI |
 
-### Architecture and technology
+## Ejecución local / Local setup
 
-UCI ZIP → validated original workbook → JSON and Markdown data profile → Jupyter exploration. Day 1 uses Python, Pandas, openpyxl, NumPy, Matplotlib, Seaborn, Jupyter, and Pytest. The architecture roadmap adds Python/SQL ETL, PostgreSQL and SQLAlchemy for storage, Power BI for reporting, Scikit-learn for modeling, and FastAPI/Uvicorn deployed through Docker.
+**Windows nativo / Native Windows.** Requiere Python 3.13 x64 y PostgreSQL 17. El repositorio ofrece un script para iniciar un clúster exclusivo del proyecto, enlazado a `127.0.0.1`. Instala PostgreSQL con el proveedor oficial o extrae los binarios de EDB y pasa su carpeta `bin` al script si están en una ubicación distinta de la predeterminada. [Binarios de PostgreSQL para Windows](https://www.postgresql.org/download/windows/).
 
-## Instalación y ejecución / Setup and execution
-
-Desde la raíz en PowerShell, con Python 3.13 x64 y Git disponibles. El entorno virtual se crea en `.venv` y `requirements.txt` fija las versiones directas y transitivas para Windows. `requirements.in` declara las dependencias directas.
-
-Run from the project root in PowerShell with Python 3.13 x64 and Git available. The setup builds `.venv` and installs the Windows dependency lock in `requirements.txt`. Direct requirements are listed in `requirements.in`.
+This path requires Python 3.13 x64 and PostgreSQL 17. The script starts a project-specific cluster on localhost. Pass `-PostgresBin` when using a PostgreSQL binary directory other than the default.
 
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File ./setup.ps1
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/start-local-db.ps1
 .\.venv\Scripts\python.exe -m src.download_data
 .\.venv\Scripts\python.exe -m src.explore
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m jupyter lab
+.\.venv\Scripts\python.exe -m src.etl
+.\.venv\Scripts\python.exe -m models.train
+pwsh -NoProfile -ExecutionPolicy Bypass -File ./scripts/run-local.ps1
 ```
 
-Abre `notebooks/01_initial_eda.ipynb` en JupyterLab y ejecuta todas las celdas. En modo no interactivo usa el siguiente comando.
+**Docker Compose.** Crea `.env` desde `.env.example` si todavía no existe y define `POSTGRES_PASSWORD`. El servicio bootstrap descarga UCI, carga PostgreSQL y entrena el modelo antes de iniciar la API. Para alternar con la instalación nativa, libera los puertos locales 55432 y 8000 o configura otros puertos.
 
-Open `notebooks/01_initial_eda.ipynb` in JupyterLab and run all cells. Use this command for noninteractive verification.
+Create `.env` from `.env.example` if needed and set `POSTGRES_PASSWORD`. Bootstrap downloads UCI, loads PostgreSQL, and trains the model before the API starts. The native and Compose stacks share host ports 55432 and 8000 by default.
 
 ```powershell
-.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=240 notebooks/01_initial_eda.ipynb
+docker compose up --build --wait --wait-timeout 540
+Invoke-RestMethod http://127.0.0.1:8000/ready
+docker compose down
 ```
 
-Si tu instalación de Python está en otra ruta, pasa `-PythonExecutable 'C:/ruta/a/python.exe'` a `setup.ps1`. Pass the same option if Python is installed at a custom path. The execution policy argument applies to this PowerShell process only.
+**Power BI.** Abre el proyecto PBIP, pulsa **Actualizar** para cargar la instantánea incluida la primera vez y revisa las páginas Ventas, Clientes RFM y Pronóstico. Los datos agregados están embebidos en Power Query. Para recrear la instantánea desde PostgreSQL, cierra el archivo y ejecuta `python -m dashboard.build` usando `.venv).
 
-## Estructura / Layout
+Open the PBIP project and select **Refresh** on first use. The aggregate snapshot is embedded in Power Query. Close the report and run `python -m dashboard.build` with the project environment to regenerate it from PostgreSQL.
 
-| Ruta / Path | Función / Purpose |
+**Pruebas / Tests.** `python -m pytest -q` ejecuta las pruebas unitarias. Con la base ya cargada añade la variable de entorno `SI_INTEGRATION=1` para incluir las comprobaciones del pipeline y de la API con datos reales. Usa el intérprete del entorno virtual.
+
+Run `python -m pytest -q` in the virtual environment. Set `SI_INTEGRATION=1` against a seeded database to include the real-data integration checks.
+
+## API local / Local API
+
+[Swagger UI](http://127.0.0.1:8000/docs) · [OpenAPI](http://127.0.0.1:8000/openapi.json)
+
+| Recurso / Resource | Endpoint |
 | --- | --- |
-| `.venv/` | Entorno Python local / Local Python environment |
-| `data/raw/` | Excel de UCI, fuera de Git / UCI workbook, Git-ignored |
-| `data/processed/` | Perfil JSON local, fuera de Git / Local JSON profile, Git-ignored |
-| `src/` | Descarga, validación y perfilado / Download, validation, and profiling |
-| `notebooks/` | Exploración reproducible / Reproducible analysis |
-| `reports/` | Reporte publicado en el repositorio local / Report tracked in the local repository |
-| `tests/` | Pruebas unitarias con datos sintéticos / Unit tests with synthetic fixtures |
-| `docs/` | Registro de implementación / Implementation log |
-| `sql/`, `dashboard/`, `models/`, `api/` | Directorios reservados para el cronograma / Directories reserved for future stages |
+| Estado y datos disponibles / Liveness and readiness | `/health`, `/ready` |
+| Resumen, tendencia y mercados / Summary, trend and markets | `/v1/sales/summary`, `/v1/sales/trend`, `/v1/sales/countries` |
+| Segmentos y pronóstico / Segments and forecast | `/v1/customers/segments`, `/v1/forecast` |
 
-## Resultados iniciales / Initial findings
+Los endpoints de ventas aceptan `start` y `end` inclusivos en formato ISO. La tendencia admite `grain=day` o `month`; países admite `limit`. La API devuelve importes como cadenas decimales en GBP.
 
-| Indicador / Metric | Valor / Value |
-| --- | ---: |
-| Filas × columnas / Rows × columns | 541,909 × 8 |
-| Clientes identificados / Identified customers | 4,372 |
-| Códigos de producto / Distinct stock codes | 4,070 |
-| Valores de país / Distinct country labels | 38 |
-| Facturas únicas / Distinct invoices | 25,900 |
-| Líneas y facturas distintas con prefijo C / C-prefixed lines and distinct invoices | 9,288 / 3,836 |
-| Filas duplicadas adicionales / Additional duplicate rows | 5,268 |
-| CustomerID faltante / Missing CustomerID | 135,080 (24.9267%) |
-| Description faltante / Missing Description | 1,454 (0.2683%) |
-| Líneas con cantidad negativa / Negative quantity rows | 10,624 |
-| Líneas con precio negativo y precio cero / Negative and zero price rows | 2 / 2,515 |
-| Periodo observado / Observed date range | 2010-12-01 → 2011-12-09 |
+Sales endpoints accept inclusive ISO dates in `start` and `end`. Trend supports `grain=day` or `month`, and the countries endpoint supports `limit`. Currency amounts are encoded as decimal strings in GBP.
 
-[Reporte de exploración / Exploration report](reports/day_01_profile.md) · [Notebook](notebooks/01_initial_eda.ipynb) · [Registro del Día 1 / Day 1 log](docs/DAY_01.md).
+## Fuente, metodología y alcance / Source, method and scope
 
-## Cronograma / Roadmap
+Daqing Chen (2015), *Online Retail*. Líneas de factura de un minorista británico entre diciembre de 2010 y diciembre de 2011. La fuente carece de costos de adquisición. El proyecto mide ventas y devoluciones en GBP y documenta las reglas de clasificación y los límites del pronóstico. [UCI · CC BY 4.0](https://archive.ics.uci.edu/dataset/352/online-retail) · [DOI](https://doi.org/10.24432/C5BW33).
 
-| Día / Day | Entregable / Deliverable |
-| --- | --- |
-| 1 | Entorno, descarga y exploración / Environment, download, and exploration |
-| 2 | Limpieza, transformación y ETL / Cleaning, transformation, and ETL |
-| 3 | PostgreSQL y consultas SQL / PostgreSQL and SQL queries |
-| 4 | Análisis comercial y RFM / Commercial analysis and RFM |
-| 5 | Dashboard de Power BI / Power BI dashboard |
-| 6 | Entrenamiento y evaluación predictiva / Predictive modeling and evaluation |
-| 7–10 | API REST, pruebas, Docker, documentación y preparación de GitHub / REST API, tests, Docker, docs, and GitHub preparation |
+Daqing Chen (2015), *Online Retail*. UK retailer invoice lines from December 2010 to December 2011. Acquisition costs are unavailable. The project measures gross sales, returns, and net sales in GBP. [UCI · CC BY 4.0](https://archive.ics.uci.edu/dataset/352/online-retail).
+
+[Metodología y caso de portafolio / Methods and case study](docs/CASE_STUDY.md) · [Registro de verificación / Verification log](docs/VERIFICATION.md) · [Registro del Día 1 / Day 1 log](docs/DAY_01.md).

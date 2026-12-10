@@ -1,0 +1,76 @@
+{
+  "selected_model": "hist_gradient_boosting",
+  "as_of": "2011-12-08",
+  "training_cutoff": "2011-10-13",
+  "validation_start": "2011-10-14",
+  "validation_end": "2011-11-10",
+  "test_start": "2011-11-11",
+  "test_end": "2011-12-08",
+  "history_days": 372,
+  "horizon_days": 7,
+  "validation": {
+    "seasonal_naive_7d": {
+      "mae_gbp": 11282.33,
+      "rmse_gbp": 14195.26,
+      "wape_pct": 28.68,
+      "days": 28
+    },
+    "ridge": {
+      "mae_gbp": 12034.26,
+      "rmse_gbp": 14857.25,
+      "wape_pct": 30.59,
+      "days": 28
+    },
+    "hist_gradient_boosting": {
+      "mae_gbp": 10598.02,
+      "rmse_gbp": 12345.12,
+      "wape_pct": 26.94,
+      "days": 28
+    }
+  },
+  "test": {
+    "selected": {
+      "mae_gbp": 11054.34,
+      "rmse_gbp": 18128.09,
+      "wape_pct": 22.75,
+      "days": 28
+    },
+    "baseline": {
+      "mae_gbp": 10835.37,
+      "rmse_gbp": 17646.79,
+      "wape_pct": 22.3,
+      "days": 28
+    }
+  },
+  "forecast": [
+    {
+      "forecast_date": "2011-12-09",
+      "net_sales_gbp": 65521.56
+    },
+    {
+      "forecast_date": "2011-12-10",
+      "net_sales_gbp": 320.78
+    },
+    {
+      "forecast_date": "2011-12-11",
+      "net_sales_gbp": 23434.09
+    },
+    {
+      "forecast_date": "2011-12-12",
+      "net_sales_gbp": 64307.89
+    },
+    {
+      "forecast_date": "2011-12-13",
+      "net_sales_gbp": 63256.8
+    },
+    {
+      "forecast_date": "2011-12-14",
+      "net_sales_gbp": 66336.62
+    },
+    {
+      "forecast_date": "2011-12-15",
+      "net_sales_gbp": 65596.46
+    }
+  ],
+  "source_sha256": "43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"
+}

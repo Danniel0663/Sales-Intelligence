@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "d52e05fa485e57cd802a",
+  "position": {
+    "x": 328,
+    "y": 104,
+    "z": 1368,
+    "width": 280,
+    "height": 112,
+    "tabOrder": 1368
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Ventas de clientes"
+                }
+              },
+              "queryRef": "Clientes.Ventas de clientes",
+              "nativeQueryRef": "Ventas de clientes",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

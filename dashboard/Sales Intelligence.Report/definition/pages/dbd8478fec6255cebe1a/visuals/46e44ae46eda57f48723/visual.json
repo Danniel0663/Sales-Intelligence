@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "46e44ae46eda57f48723",
+  "position": {
+    "x": 28,
+    "y": 112,
+    "z": 1148,
+    "width": 730,
+    "height": 530,
+    "tabOrder": 1148
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronóstico"
+                    }
+                  },
+                  "Property": "Día"
+                }
+              },
+              "queryRef": "Pronóstico.Día",
+              "nativeQueryRef": "Día",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronóstico"
+                    }
+                  },
+                  "Property": "Venta prevista"
+                }
+              },
+              "queryRef": "Pronóstico.Venta prevista",
+              "nativeQueryRef": "Venta prevista",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pronóstico"
+                  }
+                },
+                "Property": "Día"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Predicción diaria en GBP'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

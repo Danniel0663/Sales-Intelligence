@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "48a1d13578ea5a6d8539",
+  "position": {
+    "x": 780,
+    "y": 372,
+    "z": 4500,
+    "width": 459,
+    "height": 270,
+    "tabOrder": 4500
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronóstico"
+                    }
+                  },
+                  "Property": "Día"
+                }
+              },
+              "queryRef": "Pronóstico.Día",
+              "nativeQueryRef": "Día",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pronóstico"
+                    }
+                  },
+                  "Property": "Ventas netas previstas GBP"
+                }
+              },
+              "queryRef": "Pronóstico.Ventas netas previstas GBP",
+              "nativeQueryRef": "Ventas netas previstas GBP",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Valores pronosticados'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

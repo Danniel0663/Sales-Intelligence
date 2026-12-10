@@ -1,0 +1,12 @@
+*
+!requirements-runtime.txt
+!src/
+!src/**
+!api/
+!api/**
+!models/
+!models/**
+!sql/
+!sql/**
+**/__pycache__
+**/.gitkeep

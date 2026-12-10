@@ -1,0 +1,120 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "c0e3293e1c8150bcb419",
+  "position": {
+    "x": 615,
+    "y": 233,
+    "z": 2945,
+    "width": 610,
+    "height": 410,
+    "tabOrder": 2945
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Segmento"
+                }
+              },
+              "queryRef": "Clientes.Segmento",
+              "nativeQueryRef": "Segmento",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Clientes"
+                }
+              },
+              "queryRef": "Clientes.Clientes",
+              "nativeQueryRef": "Clientes",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Recencia media (días)"
+                }
+              },
+              "queryRef": "Clientes.Recencia media (días)",
+              "nativeQueryRef": "Recencia media (días)",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Facturas medias"
+                }
+              },
+              "queryRef": "Clientes.Facturas medias",
+              "nativeQueryRef": "Facturas medias",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Ventas netas GBP"
+                }
+              },
+              "queryRef": "Clientes.Ventas netas GBP",
+              "nativeQueryRef": "Ventas netas GBP",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Características de cada segmento'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

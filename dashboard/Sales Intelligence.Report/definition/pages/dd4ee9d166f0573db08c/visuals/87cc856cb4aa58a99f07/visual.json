@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "87cc856cb4aa58a99f07",
+  "position": {
+    "x": 334,
+    "y": 104,
+    "z": 1374,
+    "width": 286,
+    "height": 116,
+    "tabOrder": 1374
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Devoluciones"
+                }
+              },
+              "queryRef": "Ventas.Devoluciones",
+              "nativeQueryRef": "Devoluciones",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

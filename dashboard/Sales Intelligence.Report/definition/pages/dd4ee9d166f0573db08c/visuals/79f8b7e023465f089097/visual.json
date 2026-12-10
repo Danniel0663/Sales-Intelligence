@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "79f8b7e023465f089097",
+  "position": {
+    "x": 28,
+    "y": 104,
+    "z": 1068,
+    "width": 286,
+    "height": 116,
+    "tabOrder": 1068
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Ventas brutas"
+                }
+              },
+              "queryRef": "Ventas.Ventas brutas",
+              "nativeQueryRef": "Ventas brutas",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

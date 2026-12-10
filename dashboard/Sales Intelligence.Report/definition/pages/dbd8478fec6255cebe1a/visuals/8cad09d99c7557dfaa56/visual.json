@@ -1,0 +1,105 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "8cad09d99c7557dfaa56",
+  "position": {
+    "x": 780,
+    "y": 112,
+    "z": 1900,
+    "width": 459,
+    "height": 245,
+    "tabOrder": 1900
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Evaluación"
+                    }
+                  },
+                  "Property": "Modelo"
+                }
+              },
+              "queryRef": "Evaluación.Modelo",
+              "nativeQueryRef": "Modelo",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Evaluación"
+                    }
+                  },
+                  "Property": "MAE GBP"
+                }
+              },
+              "queryRef": "Evaluación.MAE GBP",
+              "nativeQueryRef": "MAE GBP",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Evaluación"
+                    }
+                  },
+                  "Property": "RMSE GBP"
+                }
+              },
+              "queryRef": "Evaluación.RMSE GBP",
+              "nativeQueryRef": "RMSE GBP",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Evaluación"
+                    }
+                  },
+                  "Property": "WAPE (%)"
+                }
+              },
+              "queryRef": "Evaluación.WAPE (%)",
+              "nativeQueryRef": "WAPE (%)",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Error en la prueba temporal'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

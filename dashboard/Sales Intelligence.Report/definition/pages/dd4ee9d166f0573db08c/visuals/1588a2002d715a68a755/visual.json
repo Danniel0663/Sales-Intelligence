@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "1588a2002d715a68a755",
+  "position": {
+    "x": 28,
+    "y": 14,
+    "z": 168,
+    "width": 1224,
+    "height": 86,
+    "tabOrder": 168
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Sales Intelligence | Ventas",
+                    "textStyle": {
+                      "fontSize": "26pt",
+                      "fontWeight": "bold",
+                      "color": "#123047"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Online Retail · 2010–2011 · GBP · Selecciona un país para explorar sus indicadores.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#3C5668"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

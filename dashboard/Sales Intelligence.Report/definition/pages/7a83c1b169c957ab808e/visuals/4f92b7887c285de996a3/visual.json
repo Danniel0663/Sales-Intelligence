@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "4f92b7887c285de996a3",
+  "position": {
+    "x": 28,
+    "y": 104,
+    "z": 1068,
+    "width": 280,
+    "height": 112,
+    "tabOrder": 1068
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Clientes"
+                    }
+                  },
+                  "Property": "Clientes segmentados"
+                }
+              },
+              "queryRef": "Clientes.Clientes segmentados",
+              "nativeQueryRef": "Clientes segmentados",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}

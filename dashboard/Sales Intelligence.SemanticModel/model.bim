@@ -1,0 +1,249 @@
+{
+  "name": "Sales Intelligence",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "es-CO",
+    "sourceQueryCulture": "en-GB",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Ventas",
+        "columns": [
+          {
+            "name": "Mes",
+            "dataType": "string",
+            "sourceColumn": "Mes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "País",
+            "dataType": "string",
+            "sourceColumn": "País",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ventas brutas GBP",
+            "dataType": "decimal",
+            "sourceColumn": "Ventas brutas GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "Devoluciones GBP",
+            "dataType": "decimal",
+            "sourceColumn": "Devoluciones GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "Ventas netas GBP",
+            "dataType": "decimal",
+            "sourceColumn": "Ventas netas GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "Líneas de venta",
+            "dataType": "int64",
+            "sourceColumn": "Líneas de venta",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Ventas",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Snapshot, {\"Mes\", \"País\", \"Ventas brutas GBP\", \"Devoluciones GBP\", \"Ventas netas GBP\", \"Líneas de venta\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Mes\", type text}, {\"País\", type text}, {\"Ventas brutas GBP\", Currency.Type}, {\"Devoluciones GBP\", Currency.Type}, {\"Ventas netas GBP\", Currency.Type}, {\"Líneas de venta\", Int64.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Ventas brutas",
+            "expression": "SUM('Ventas'[Ventas brutas GBP])",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "Devoluciones",
+            "expression": "SUM('Ventas'[Devoluciones GBP])",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "Ventas netas",
+            "expression": "SUM('Ventas'[Ventas netas GBP])",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "Líneas vendidas",
+            "expression": "SUM('Ventas'[Líneas de venta])",
+            "formatString": "#,0"
+          }
+        ]
+      },
+      {
+        "name": "Clientes",
+        "columns": [
+          {
+            "name": "Segmento",
+            "dataType": "string",
+            "sourceColumn": "Segmento",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Clientes",
+            "dataType": "int64",
+            "sourceColumn": "Clientes",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Recencia media (días)",
+            "dataType": "double",
+            "sourceColumn": "Recencia media (días)",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Facturas medias",
+            "dataType": "double",
+            "sourceColumn": "Facturas medias",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ventas netas GBP",
+            "dataType": "decimal",
+            "sourceColumn": "Ventas netas GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Clientes",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = Json.Document(Binary.Decompress(Binary.FromText(\"TdA9a8QwDAbgvxI8GyF/yLbG0qlT4dZwQwguCeVywfb195+ccG0nLXp4X2kc1cc2zW39yUob50griwxGaWXAJhmUPCNBYIuI6qpH9b5Mt329b1UEYpRNB74DhIhdhEhMDB7xRT7bkstw5gzzo7b7LRfxkYQ7BjryQo/1xnsfgPgXX/Kep/afBWOERYh9H6KTwZSs9EjBvNhbG8pav5V2bHvHcJT04Oi4CtESGG/+Uua8teFrLbUN+6PMy1TlJ9YFwXweCNjvi+QiA6ez4PUJ\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Snapshot, {\"Segmento\", \"Clientes\", \"Recencia media (días)\", \"Facturas medias\", \"Ventas netas GBP\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Segmento\", type text}, {\"Clientes\", Int64.Type}, {\"Recencia media (días)\", type number}, {\"Facturas medias\", type number}, {\"Ventas netas GBP\", Currency.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Clientes segmentados",
+            "expression": "SUM('Clientes'[Clientes])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Ventas de clientes",
+            "expression": "SUM('Clientes'[Ventas netas GBP])",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Pronóstico",
+        "columns": [
+          {
+            "name": "Día",
+            "dataType": "string",
+            "sourceColumn": "Día",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ventas netas previstas GBP",
+            "dataType": "decimal",
+            "sourceColumn": "Ventas netas previstas GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Pronóstico",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = Json.Document(Binary.Decompress(Binary.FromText(\"Xc7LDcAgDAPQXXKGKH9gFsT+azSohyq9+smW9wYh5s7SaUGDcBdGDzjtE6YUFcIxa86Zi5oaZrmI3C1TGjh/oldUPHBSFbsSqoEhVfx9tgItn50H\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Snapshot, {\"Día\", \"Ventas netas previstas GBP\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Día\", type text}, {\"Ventas netas previstas GBP\", Currency.Type}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Venta prevista",
+            "expression": "SUM('Pronóstico'[Ventas netas previstas GBP])",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          }
+        ]
+      },
+      {
+        "name": "Evaluación",
+        "columns": [
+          {
+            "name": "Modelo",
+            "dataType": "string",
+            "sourceColumn": "Modelo",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "MAE GBP",
+            "dataType": "decimal",
+            "sourceColumn": "MAE GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "RMSE GBP",
+            "dataType": "decimal",
+            "sourceColumn": "RMSE GBP",
+            "summarizeBy": "none",
+            "formatString": "\"£\"#,0.00;-\"£\"#,0.00"
+          },
+          {
+            "name": "WAPE (%)",
+            "dataType": "double",
+            "sourceColumn": "WAPE (%)",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Evaluación",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Snapshot = Json.Document(Binary.Decompress(Binary.FromText(\"HcpLCoAgEADQq4TrYXD8pF2jrUhYTSWUQXp/it76hSCOXNu0P2nNXNo033dtuewCiKQ1qA2QJ+VRDqAUOhshiJE3frgsOXWVr1TS+XXptUXtgFxvenR/1zG+\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Source = Table.FromRows(Snapshot, {\"Modelo\", \"MAE GBP\", \"RMSE GBP\", \"WAPE (%)\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Modelo\", type text}, {\"MAE GBP\", Currency.Type}, {\"RMSE GBP\", Currency.Type}, {\"WAPE (%)\", type number}}, \"en-GB\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

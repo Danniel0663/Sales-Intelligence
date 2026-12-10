@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "7ba8482179cd5530803e",
+  "position": {
+    "x": 946,
+    "y": 104,
+    "z": 1986,
+    "width": 286,
+    "height": 116,
+    "tabOrder": 1986
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Ventas"
+                    }
+                  },
+                  "Property": "Líneas vendidas"
+                }
+              },
+              "queryRef": "Ventas.Líneas vendidas",
+              "nativeQueryRef": "Líneas vendidas",
+              "active": true
+            }
+          ]
+        }
+      }
+    }
+  }
+}
