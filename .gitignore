@@ -37,3 +37,4 @@ Thumbs.db
 # Office and Power BI local caches
 .pbi/
 *.pbix
+/_site/

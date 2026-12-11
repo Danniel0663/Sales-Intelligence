@@ -6,6 +6,10 @@ Pipeline de inteligencia comercial con datos reales de comercio electrónico. Ca
 
 Commercial analytics pipeline built on real e-commerce data. It audits and loads invoice lines, computes sales and returns, segments customers using RFM, and evaluates a seven-day net-revenue forecast. Results are available in Power BI and through a read-only REST API.
 
+**[Abrir demo pública](https://danniel0663.github.io/Sales-Intelligence/)** · Sin registro
+
+En el navegador puedes filtrar ventas por país, consultar la segmentación RFM, comparar el pronóstico de siete días con su evaluación histórica y descargar los resultados en CSV. Para ejecutar la carga de facturas, recalcular el pronóstico o consultar la API, sigue las instrucciones de ejecución del repositorio. La vista web usa los mismos agregados que el informe Power BI.
+
 ![Pulso de ventas con la serie mensual y el desglose por país](docs/dashboard.png)
 
 [Vista del pronóstico en Power BI](docs/pronostico.png) · [Referencia de análisis minorista de Microsoft](https://learn.microsoft.com/en-us/power-bi/create-reports/sample-retail-analysis)
